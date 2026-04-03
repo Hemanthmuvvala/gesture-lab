@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture-Controlled 3D Virtual Lab</title>
+    <meta name="description" content="A futuristic gesture-controlled 3D virtual chemistry lab. Explore atoms using hand gestures via your webcam.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- 3D Scene Container -->
+    <div id="scene-container"></div>
+
+    <!-- Hand Preview Canvas (PIP) -->
+    <canvas id="hand-canvas" width="320" height="240"></canvas>
+
+    <!-- UI Overlay -->
+    <div class="ui-overlay">
+        <!-- Header -->
+        <header class="hud-header">
+            <div class="hud-title">
+                <h1>VIRTUAL LAB <span class="accent">::</span> ELEMENT EXPLORER</h1>
+                <div class="hud-subtitle" id="hud-subtitle">GESTURE RECOGNITION SYSTEM v2.0</div>
+            </div>
+            <div class="hud-status">
+                <div class="status-indicator" id="camera-status">
+                    <span class="dot red"></span> CAMERA OFFLINE
+                </div>
+                <div class="status-indicator" id="tracking-status">
+                    <span class="dot red"></span> TRACKING OFFLINE
+                </div>
+            </div>
+        </header>
+
+        <!-- Left Panel: Element Selector -->
+        <div class="side-panel left-panel" id="element-panel">
+            <h2>SELECT ELEMENT</h2>
+            <div class="element-grid" id="element-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Right Panel: Gesture Guide / Element Info -->
+        <div class="side-panel right-panel" id="info-panel">
+            <h2>GESTURE GUIDE</h2>
+            <ul class="gesture-list" id="gesture-list">
+                <li><span class="gesture-icon">👆</span><span class="highlight">POINT</span> Move Cursor</li>
+                <li><span class="gesture-icon">🤏</span><span class="highlight">PINCH</span> Grab Object</li>
+                <li><span class="gesture-icon">✊</span><span class="highlight">FIST</span> Zoom Into Atom</li>
+                <li><span class="gesture-icon">✋</span><span class="highlight">OPEN PALM</span> Release / Back</li>
+            </ul>
+            <!-- Element detail shown when zoomed -->
+            <div class="element-detail" id="element-detail" style="display: none;">
+                <div class="detail-header">
+                    <span class="detail-symbol" id="detail-symbol">H</span>
+                    <div>
+                        <div class="detail-name" id="detail-name">Hydrogen</div>
+                        <div class="detail-category" id="detail-category">Nonmetal</div>
+                    </div>
+                </div>
+                <div class="detail-row"><span>Atomic Number</span><span id="detail-z">1</span></div>
+                <div class="detail-row"><span>Atomic Mass</span><span id="detail-mass">1.008</span></div>
+                <div class="detail-row"><span>Protons</span><span id="detail-protons">1</span></div>
+                <div class="detail-row"><span>Neutrons</span><span id="detail-neutrons">0</span></div>
+                <div class="detail-row"><span>Electron Shells</span><span id="detail-shells">1</span></div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="controls" id="controls-bar">
+            <button id="enable-camera-btn" class="cyber-btn">INITIALIZE CAMERA</button>
+            <button id="back-btn" class="cyber-btn danger" style="display: none;">⬅ EXIT ZOOM</button>
+        </div>
+
+        <!-- System Logs (bottom-right mini) -->
+        <div class="log-panel" id="log-panel">
+            <div class="log-header">SYSTEM LOG</div>
+            <div class="log-container" id="system-logs">
+                <p>> System initialized.</p>
+                <p>> Awaiting camera access...</p>
+            </div>
+        </div>
+
+        <!-- Reticle -->
+        <div class="reticle" id="cursor-reticle">
+            <div class="reticle-inner"></div>
+        </div>
+    </div>
+
+    <!-- Hidden Video Element -->
+    <video id="webcam" autoplay playsinline style="display: none;"></video>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
